@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Merry Christmas Puspak 🎄</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #0b1d3a, #020c1b);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+h1 { margin-bottom: 10px; }
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: #e63946;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+button:hover { background: #ff4d5a; }
+
+.hidden { display: none; }
+
+#typedText {
+    font-size: 1.1em;
+    margin-top: 15px;
+    min-height: 80px;
+}
+
+.choice button {
+    background: #457b9d;
+    margin: 8px;
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="step1">
+    <h1>🎄 Christmas Surprise 🎄</h1>
+    <p>Click to continue</p>
+    <button onclick="start()">Open 🎁</button>
+</div>
+
+<div class="container hidden" id="step2">
+    <h1>Hi ❤️</h1>
+    <div id="typedText"></div>
+    <div class="choice hidden" id="choices">
+        <button onclick="gift()">🎁 Open Gift</button>
+        <button onclick="more()">✨ One More Wish</button>
+    </div>
+</div>
+
+<div class="container hidden" id="step3">
+    <h1>🎅 Merry Christmas, Puspak!</h1>
+    <p>
+        May this Christmas bring you peace, smiles,  
+        and moments that make you truly happy.  
+        You matter more than you know ✨
+    </p>
+    <p>🎄 Stay warm. Stay happy. 🎄</p>
+</div>
+
+<script>
+let text = "Just a small reminder this Christmas… you are appreciated, valued, and wished the very best 🎄✨";
+let i = 0;
+
+function start() {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+    typeText();
+}
+
+function typeText() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeText, 45);
+    } else {
+        document.getElementById("choices").classList.remove("hidden");
+    }
+}
+
+function gift() {
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("step3").classList.remove("hidden");
+}
+
+function more() {
+    alert("🎄 May every good thing find its way to you.");
+}
+
+/* Snow */
+for (let i = 0; i < 60; i++) {
+    let snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+    snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
